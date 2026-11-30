@@ -1,0 +1,130 @@
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.hero__top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.hero__title {
+  max-width: 12ch;
+  margin-bottom: 20px;
+  font-size: clamp(44px, 7.4vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  animation: rise 0.8s var(--ease) both;
+}
+
+.hero__lead {
+  max-width: 42ch;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 19px;
+  animation: rise 0.8s 0.12s var(--ease) both;
+}
+
+.hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: rise 0.8s 0.2s var(--ease) both;
+}
+
+.hero__chips li {
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero .search {
+  animation: rise 0.9s 0.3s var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ilustración */
+.rart {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  animation: rise 1s 0.2s var(--ease) both;
+}
+
+.rart__label {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rart__dash {
+  stroke-dasharray: 2 11;
+  stroke-linecap: round;
+  animation: rart-dash 1.4s linear infinite;
+}
+
+.rart__sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rart-pulse 5s ease-in-out infinite;
+}
+
+.rart__cloud {
+  animation: rart-drift 9s ease-in-out infinite alternate;
+}
+
+.rart__cloud--b {
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+@keyframes rart-dash {
+  to { stroke-dashoffset: -26; }
+}
+
+@keyframes rart-pulse {
+  50% { transform: scale(1.06); }
+}
+
+@keyframes rart-drift {
+  to { transform: translateX(26px); }
+}
+
+@media (max-width: 900px) {
+  .hero__top {
+    grid-template-columns: 1fr;
+    margin-bottom: 28px;
+  }
+
+  .rart {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 28px;
+  }
+}

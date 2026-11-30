@@ -1,0 +1,18 @@
+export const CITIES = [
+  { name: 'Buenos Aires', country: 'AR', code: 'EZE' },
+  { name: 'Córdoba', country: 'AR', code: 'COR' },
+  { name: 'Mendoza', country: 'AR', code: 'MDZ' },
+  { name: 'Bariloche', country: 'AR', code: 'BRC' },
+  { name: 'Ushuaia', country: 'AR', code: 'USH' },
+  { name: 'Salta', country: 'AR', code: 'SLA' },
+  { name: 'Madrid', country: 'ES', code: 'MAD' },
+  { name: 'Barcelona', country: 'ES', code: 'BCN' },
+  { name: 'Roma', country: 'IT', code: 'FCO' },
+  { name: 'París', country: 'FR', code: 'CDG' },
+  { name: 'Nueva York', country: 'US', code: 'JFK' },
+  { name: 'Miami', country: 'US', code: 'MIA' },
+  { name: 'Río de Janeiro', country: 'BR', code: 'GIG' },
+  { name: 'Santiago', country: 'CL', code: 'SCL' },
+  { name: 'Lima', country: 'PE', code: 'LIM' },
+  { name: 'Ciudad de México', country: 'MX', code: 'MEX' },
+]

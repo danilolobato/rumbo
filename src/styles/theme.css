@@ -1,0 +1,45 @@
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0d1014;
+  --surface: #161b22;
+  --ink: #f3f5f8;
+  --muted: #a0a9b5;
+  --line: #2a313b;
+}
+
+[data-theme='dark'] .nav--scrolled {
+  background: rgba(13, 16, 20, 0.85);
+}
+
+[data-theme='dark'] :is(.board, .footer, .bm-ticket) {
+  background: #06080b;
+}
+
+[data-theme='dark'] .footer {
+  border-top: 1px solid var(--line);
+}
+
+/* Texto oscuro sobre fondos amarillos */
+[data-theme='dark'] :is(
+  .go, .tag, .sort__btn--on, .option--hi, .option--hi small, .option--hi .option__code,
+  .bm-btn:not(.bm-btn--ghost), .user__avatar, .nav__cta:hover, .pick:hover,
+  .stepper button:hover:not(:disabled), .swap:hover, .bm__close:hover:not(:disabled),
+  .user__menu button:hover, .dcard:hover .dcard__info, .dcard:hover .dcard__info small,
+  .pax__done, .badge
+) {
+  color: #101418;
+}
+
+/* Botones que en claro eran negros con texto blanco */
+[data-theme='dark'] :is(.chip--on, .pick, .tabs__tab[aria-selected='true'], .toast) {
+  color: var(--paper);
+}
+
+[data-theme='dark'] .skeleton {
+  background: linear-gradient(100deg, var(--line) 30%, #232a34 50%, var(--line) 70%) 0 0 / 300% 100%;
+}
+
+[data-theme='dark'] .auth__error {
+  background: #3a1a17;
+  color: #ffb4a9;
+}

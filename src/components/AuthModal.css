@@ -1,0 +1,45 @@
+.auth .bm__body {
+  padding-top: 6px;
+}
+
+.auth__fields {
+  display: grid;
+  gap: 12px;
+}
+
+.auth__error {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fdecea;
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 600;
+  animation: shake 0.4s;
+}
+
+.auth__foot {
+  justify-content: space-between;
+}
+
+.auth__switch {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+  .auth__foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .auth__foot .bm-btn {
+    width: 100%;
+  }
+}

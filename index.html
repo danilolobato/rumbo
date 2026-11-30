@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Rumbo: buscá vuelos y alquileres en un solo lugar. Proyecto de portafolio hecho con React y Vite." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rumbo · Vuelos y alquileres" />
+    <meta property="og:description" content="Buscá vuelos y alquileres en un solo lugar. Proyecto de portafolio hecho con React y Vite." />
+    <meta property="og:image" content="https://TU-LINK.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f4f5f7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Rumbo · Vuelos y alquileres</title>
+    <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('rumbo:theme'));
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
