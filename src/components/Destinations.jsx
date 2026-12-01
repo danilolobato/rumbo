@@ -7,15 +7,33 @@ import { usePrefs } from '../context/PrefsContext'
 import './Destinations.css'
 
 const DESTINATIONS = [
-  { city: 'Bariloche', note: 'Nieve y lagos', kind: 'mountain', tone: '#CFE0FF' },
-  { city: 'Mendoza', note: 'Bodegas y cordillera', kind: 'house', tone: '#FFD9CF' },
-  { city: 'Río de Janeiro', note: 'Playa y morro', kind: 'beach', tone: '#D8F5E4' },
-  { city: 'Miami', note: 'Sol todo el año', kind: 'beach', tone: '#FFE9A0' },
-  { city: 'Madrid', note: 'Tapas y museos', kind: 'city', tone: '#FFE9A0' },
-  { city: 'Roma', note: 'Historia en cada calle', kind: 'city', tone: '#FFD9CF' },
-  { city: 'Nueva York', note: 'La ciudad que no duerme', kind: 'city', tone: '#E7DDFF' },
-  { city: 'Ushuaia', note: 'El fin del mundo', kind: 'mountain', tone: '#E7DDFF' },
+  { city: 'Bariloche', note: 'Nieve y lagos', kind: 'mountain', tone: '#CFE0FF', photo: 'bariloche' },
+  { city: 'Mendoza', note: 'Bodegas y cordillera', kind: 'house', tone: '#FFD9CF', photo: 'mendoza' },
+  { city: 'Río de Janeiro', note: 'Playa y morro', kind: 'beach', tone: '#D8F5E4', photo: 'rio-de-janeiro' },
+  { city: 'Miami', note: 'Sol todo el año', kind: 'beach', tone: '#FFE9A0', photo: 'miami' },
+  { city: 'Madrid', note: 'Tapas y museos', kind: 'city', tone: '#FFE9A0', photo: 'madrid' },
+  { city: 'Roma', note: 'Historia en cada calle', kind: 'city', tone: '#FFD9CF', photo: 'roma' },
+  { city: 'Nueva York', note: 'La ciudad que no duerme', kind: 'city', tone: '#E7DDFF', photo: 'nueva-york' },
+  { city: 'Ushuaia', note: 'El fin del mundo', kind: 'mountain', tone: '#E7DDFF', photo: 'ushuaia' },
 ]
+
+// Muestra la foto; si el archivo no existe, cae a la ilustración
+function Cover({ d }) {
+  const [failed, setFailed] = useState(false)
+
+  if (failed) return <Scene kind={d.kind} tone={d.tone} />
+
+  return (
+    <img
+      className="dcard__img"
+      src={`${import.meta.env.BASE_URL}destinos/${d.photo}.jpg`}
+      alt={`Vista de ${d.city}`}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  )
+}
 
 export default function Destinations({ onPick }) {
   const { fmt } = usePrefs()
@@ -61,8 +79,8 @@ export default function Destinations({ onPick }) {
         <ul className="dest__grid">
           {visible.map((d, i) => (
             <li key={d.city} style={{ '--i': i }}>
-              <button className="dcard" onClick={() => onPick(d.city)}>
-                <Scene kind={d.kind} tone={d.tone} />
+              <button className="dcard" style={{ background: d.tone }} onClick={() => onPick(d.city)}>
+                <Cover d={d} />
                 <span className="dcard__price">Desde {fmt(d.price)}</span>
                 <span className="dcard__info">
                   <strong>{d.city}</strong>
